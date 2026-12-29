@@ -1,16 +1,4 @@
-plugins { id 'com.android.application' }
 
-android {
-    namespace 'com.ehtishamtraders.billing'
-    compileSdk 35
-    defaultConfig {
-        applicationId 'com.ehtishamtraders.billing'
-        minSdk 23
-        targetSdk 35
-        versionCode 28
-        versionName '28'
-    }
+plugins {
+    id 'com.android.application' version '8.7.3' apply false
 }
-
-dependencies { implementation 'androidx.core:core:1.15.0'
-    implementation 'androidx.webkit:webkit:1.12.1' }

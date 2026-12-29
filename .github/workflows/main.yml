@@ -4,8 +4,7 @@ name: Build Ehtisham Billing V28 APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,11 +28,15 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract Android project
+        run: unzip -q EhtishamBillingV28-Android-GitHub.zip -d android-project
+
       - name: Build APK
+        working-directory: android-project/EhtishamBillingV28-Android-GitHub
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Ehtisham-Billing-V28-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: android-project/EhtishamBillingV28-Android-GitHub/app/build/outputs/apk/debug/app-debug.apk
